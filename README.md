@@ -23,7 +23,17 @@
 
 `data.json`만 바꾸고 push해도 온라인에서는 새 내용이 뜬다(화면은 `data.json`을 먼저 읽는다). `build.py`는 오프라인·파일 직접 열기용 사본을 맞추는 단계다.
 
-배포 스크립트: `./deploy.sh "briefing: 2026-11-30"` — build → commit → push → Pages 활성화 → HTTP 200 확인까지 한 번에 한다.
+배포 스크립트: `./deploy.sh "briefing: 2026-11-30"` — build → commit → push → HTTP 200 확인까지 한 번에 한다.
+
+### 브랜치 (중요)
+
+- `main` — 작업 원본
+- `gh-pages` — **실제로 서비스되는 브랜치**. GitHub Pages가 `gh-pages` / 루트에서 빌드한다(저장소에 `gh-pages`가 생기면 자동 발행됨).
+- 그래서 갱신할 때는 **둘 다** 밀어야 화면이 바뀐다. `deploy.sh`가 둘 다 처리한다.
+  ```bash
+  git push origin main
+  git push origin main:gh-pages
+  ```
 
 ## 핀 위치
 
@@ -34,5 +44,5 @@
 | 오피스 책상 | 43 | 61 |
 | 쿠키·크림 & 화분 | 25 | 42 |
 | 우체통·당첨함 | 65 | 35 |
-| 게이밍·위시방 | 74 | 62 |
+| 게이밍·위시방 | 78 | 64 |
 | ngm 한마디 | 49 | 49 |

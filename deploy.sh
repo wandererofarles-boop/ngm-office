@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# ngm 비서실 — 빌드 → 커밋 → push → GitHub Pages 활성화 → HTTP 200 확인
+# ngm 비서실 — 빌드 → 커밋 → push(main·gh-pages) → HTTP 200 확인
+# 서비스 브랜치는 gh-pages다(GitHub Pages가 gh-pages/루트에서 빌드 중). main도 같이 밀어 둔다.
 set -uo pipefail
 
 cd "$(dirname "$0")"
 
 OWNER="${OWNER:-wandererofarles-boop}"
 REPO="${REPO:-ngm-office}"
-BRANCH="${BRANCH:-main}"
+PUBLISH_BRANCH="${PUBLISH_BRANCH:-gh-pages}"
 MSG="${1:-ngm 비서실 업데이트}"
 URL="https://${OWNER}.github.io/${REPO}/"
 
@@ -20,7 +21,7 @@ if ! gh repo view "${OWNER}/${REPO}" >/dev/null 2>&1; then
 fi
 
 echo "③ 커밋"
-if [ ! -d .git ]; then git init -q -b "${BRANCH}"; fi
+if [ ! -d .git ]; then git init -q -b main; fi
 git config user.name "${OWNER}"
 git config user.email "${OWNER}@users.noreply.github.com"
 git add -A
@@ -28,19 +29,16 @@ git commit -q -m "${MSG}" || echo "  (바뀐 내용 없음)"
 git remote get-url origin >/dev/null 2>&1 || \
   git remote add origin "https://github.com/${OWNER}/${REPO}.git"
 
-echo "④ push"
-git push -u origin "${BRANCH}" || exit 3
+echo "④ push (main → ${PUBLISH_BRANCH})"
+git push -q origin main || exit 3
+git push -q origin "main:${PUBLISH_BRANCH}" || exit 3
 
-echo "⑤ GitHub Pages 활성화"
-gh api -X POST "repos/${OWNER}/${REPO}/pages" \
-  -f "source[branch]=${BRANCH}" -f "source[path]=/" >/dev/null 2>&1 && echo "  켬" \
-  || echo "  이미 켜져 있거나 이미 켜는 중"
-
-echo "⑥ 열리는지 확인 (${URL})"
-for i in $(seq 1 24); do
+echo "⑤ 열리는지 확인 (${URL})"
+for i in $(seq 1 30); do
   sleep 10
   CODE=$(curl -s -o /dev/null -w '%{http_code}' -L "${URL}" || echo 000)
-  echo "  [$i] HTTP ${CODE} · $(gh api "repos/${OWNER}/${REPO}/pages" --jq '.status // "?"' 2>/dev/null)"
+  ST=$(gh api "repos/${OWNER}/${REPO}/pages" --jq '.status // "?"' 2>/dev/null)
+  echo "  [$i] HTTP ${CODE} · pages:${ST}"
   if [ "${CODE}" = "200" ]; then
     echo "✓ 배포 완료: ${URL}"
     exit 0
