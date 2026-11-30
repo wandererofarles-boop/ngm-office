@@ -242,79 +242,12 @@
       },
       "accent": "#B7A6DE",
       "title": "게이밍 & 위시방",
-      "subtitle": "쇼핑 · 팰월드 메모",
+      "subtitle": "비어 있음",
       "blocks": [
         {
-          "type": "rows",
-          "heading": "🖥️ 게이밍 PC",
-          "items": [
-            {
-              "title": "HP 2026 오멘 15",
-              "note": "쿠팡 장바구니 · 5만원 쿠폰 적용가 2,049,000원",
-              "tag": "장바구니",
-              "tone": "soon"
-            },
-            {
-              "title": "G마켓 조립PC",
-              "note": "오멘과 계속 고민 중",
-              "tag": "고민",
-              "tone": "calm"
-            }
-          ]
-        },
-        {
-          "type": "rows",
-          "heading": "🛒 쇼핑 대기",
-          "items": [
-            {
-              "title": "오쿠 1.7L 가습기 × 2대",
-              "note": "어머님 방 · 동생 방 — 2대 결정",
-              "tag": "결정",
-              "tone": "ok"
-            },
-            {
-              "title": "썸띵앤코 네스프레소 보관함",
-              "note": "26,800원 · 결제만 남음",
-              "tag": "대기",
-              "tone": "soon"
-            }
-          ]
-        },
-        {
-          "type": "rows",
-          "heading": "🎮 팰월드",
-          "items": [
-            {
-              "title": "레벨 74",
-              "note": "세계수 금단의 연구실 3웨이브 도전 중",
-              "tag": "진행",
-              "tone": "ok"
-            },
-            {
-              "title": "보스: 셀레문 · 제노그리프",
-              "note": "3웨이브 상대 중",
-              "tag": "진행",
-              "tone": "calm"
-            }
-          ]
-        },
-        {
-          "type": "rows",
-          "heading": "🐟 수족관",
-          "items": [
-            {
-              "title": "플라캇 베타 어항",
-              "note": "게이밍 데스크 위에 자리 잡음",
-              "tag": "자리",
-              "tone": "ok"
-            },
-            {
-              "title": "베타는 수족관에서 직접 분양",
-              "note": "30cm 어항 있어 · 매장 가서 골라 오기",
-              "tag": "분양",
-              "tone": "calm"
-            }
-          ]
+          "type": "note",
+          "emoji": "✨",
+          "text": "싹 비워 뒀어! 새로 넣어 두고 싶은 메모나 위시 생기면 언제든 말해 줘."
         }
       ]
     },
