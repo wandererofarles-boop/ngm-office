@@ -35,12 +35,6 @@
           "emoji": "📌",
           "items": [
             {
-              "title": "G마켓 퍼플랩 게이밍 PC 카드 할인",
-              "note": "카드 할인 마감일",
-              "tag": "오늘",
-              "tone": "today"
-            },
-            {
               "title": "Character.AI 경매 전 정리",
               "note": "한국시간 12/2(수) 00:00 경매 시작",
               "tag": "12/02",
@@ -242,12 +236,25 @@
       },
       "accent": "#B7A6DE",
       "title": "게이밍 & 위시방",
-      "subtitle": "비어 있음",
+      "subtitle": "수족관 메모",
       "blocks": [
         {
-          "type": "note",
-          "emoji": "✨",
-          "text": "싹 비워 뒀어! 새로 넣어 두고 싶은 메모나 위시 생기면 언제든 말해 줘."
+          "type": "rows",
+          "heading": "🐟 수족관",
+          "items": [
+            {
+              "title": "플라캇 베타 어항",
+              "note": "게이밍 데스크 위에 자리 잡음",
+              "tag": "자리",
+              "tone": "ok"
+            },
+            {
+              "title": "베타는 수족관에서 직접 분양",
+              "note": "30cm 어항 있어 · 매장 가서 골라 오기",
+              "tag": "분양",
+              "tone": "calm"
+            }
+          ]
         }
       ]
     },
