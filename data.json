@@ -197,8 +197,32 @@
       },
       "accent": "#B7A6DE",
       "title": "게이밍 & 위시방",
-      "subtitle": "수족관 메모",
+      "subtitle": "수족관 · 모니터 후보",
       "blocks": [
+        {
+          "type": "rows",
+          "heading": "🖥️ 내장스피커 게이밍 모니터 (고민 중)",
+          "items": [
+            {
+              "title": "MSI PRO MP273QW E14 (27인치 QHD · 화이트)",
+              "note": "옥션 163,570원~ · 쿠팡 189,000원 · 144Hz IPS · 틸트만 지원(받침대 권장)",
+              "tag": "화질",
+              "tone": "soon"
+            },
+            {
+              "title": "MSI PRO MP275PG E14 (27인치 FHD · 블랙)",
+              "note": "쿠팡 149,000원~ · 144Hz IPS · 높낮이·피벗 스탠드(거북목 편함 · 한나 씨 픽)",
+              "tag": "거북목",
+              "tone": "ok"
+            },
+            {
+              "title": "LG 울트라기어 32G403B (32인치 FHD · 블랙)",
+              "note": "쿠팡 298,000원~ · LG공식몰 299,000원 · 32인치 VA 144Hz · LG AS",
+              "tag": "대화면",
+              "tone": "calm"
+            }
+          ]
+        },
         {
           "type": "rows",
           "heading": "🐟 수족관",
